@@ -1,0 +1,83 @@
+name: Update GitHub Stars
+
+on:
+  schedule:
+    # Run every 6 hours
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-stars:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch latest GitHub star counts
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, urllib.request
+          from datetime import datetime, timezone
+
+          with open("data/content.js", "r", encoding="utf-8") as f:
+              content = f.read()
+
+          repos = sorted(set(re.findall(r'repo:\s*"([^"]+)"', content)))
+          stars = {}
+          headers = {
+              "Accept": "application/vnd.github+json",
+              "User-Agent": "personal-page-star-updater",
+          }
+          token = os.environ.get("GH_TOKEN")
+          if token:
+              headers["Authorization"] = f"Bearer {token}"
+
+          existing = {}
+          if os.path.exists("data/stars.json"):
+              with open("data/stars.json", "r", encoding="utf-8") as f:
+                  existing = json.load(f).get("stars", {})
+
+          for repo in repos:
+              req = urllib.request.Request(f"https://api.github.com/repos/{repo}", headers=headers)
+              try:
+                  with urllib.request.urlopen(req, timeout=15) as resp:
+                      data = json.loads(resp.read().decode("utf-8"))
+                      count = data.get("stargazers_count")
+                      if isinstance(count, int) and count >= 0:
+                          stars[repo] = count
+                          print(f"{repo}: {count}")
+                          continue
+              except Exception as exc:
+                  print(f"Warning: failed to fetch {repo}: {exc}")
+              if repo in existing:
+                  stars[repo] = existing[repo]
+
+          if stars == existing:
+              print("No star count changes detected.")
+          else:
+              payload = {
+                  "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                  "stars": stars,
+              }
+              with open("data/stars.json", "w", encoding="utf-8") as f:
+                  json.dump(payload, f, indent=2)
+                  f.write("\n")
+              print("Updated data/stars.json")
+          PY
+
+      - name: Commit and push if changed
+        run: |
+          if git diff --quiet data/stars.json; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/stars.json
+          git commit -m "chore: update GitHub star counts"
+          git push

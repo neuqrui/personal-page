@@ -148,10 +148,10 @@ export const SITE_DATA = {
       imageAlt:
         "EOPSA method: Adaptive Rollout Scheduling and Selective Distillation of safety-critical tokens",
       githubRepo: "neuqrui/EOPSA",
-      githubStarsSnapshot: 24,
+      githubStarsSnapshot: 26,
       links: [
         { label: "Paper", href: "https://arxiv.org/abs/2609.34519", primary: true },
-        { label: "Code", href: "https://github.com/neuqrui/EOPSA", repo: "neuqrui/EOPSA", stars: 24 },
+        { label: "Code", href: "https://github.com/neuqrui/EOPSA", repo: "neuqrui/EOPSA", stars: 26 },
         { label: "Project", href: "https://neuqrui.github.io/EOPSA-page/" },
         { label: "Models", href: "https://huggingface.co/collections/neuqrui/eopsa" }
       ],
@@ -188,10 +188,10 @@ export const SITE_DATA = {
       imageAlt:
         "SCOPE overview: motivation, selective self-distillation and efficiency-aware GRPO, training dynamics, and task performance",
       githubRepo: "neuqrui/SCOPE",
-      githubStarsSnapshot: 9,
+      githubStarsSnapshot: 48,
       links: [
         { label: "Paper", href: "https://arxiv.org/abs/2610.38391", primary: true },
-        { label: "Code", href: "https://github.com/neuqrui/SCOPE", repo: "neuqrui/SCOPE", stars: 9 },
+        { label: "Code", href: "https://github.com/neuqrui/SCOPE", repo: "neuqrui/SCOPE", stars: 48 },
         { label: "Project", href: "https://neuqrui.github.io/SCOPE-page/" },
         { label: "Models & Data", href: "https://huggingface.co/collections/neuqrui/scope" },
         { label: "Training Curves", href: "https://swanlab.cn/@67r/scope-exp/v1/vy74zd/overview" }

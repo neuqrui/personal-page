@@ -122,31 +122,92 @@ async function loadPostsManifest() {
   }
 }
 
-async function hydrateGitHubStars() {
-  const badges = document.querySelectorAll('[data-gh-repo]');
-  const CACHE_MS = 6 * 60 * 60 * 1000;
-  for (const el of badges) {
-    const repo = el.dataset.ghRepo;
-    const cacheKey = `gh-stars:${repo}`;
-    try {
-      const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
-      if (cached && Date.now() - cached.ts < CACHE_MS) {
-        el.textContent = cached.count;
-        continue;
-      }
-      const res = await fetch(`https://api.github.com/repos/${repo}`, {
-        headers: { Accept: 'application/vnd.github+json' }
-      });
-      if (!res.ok) continue;
+async function fetchRepoStarCount(repo) {
+  // Primary: GitHub REST API (exact integer count)
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 6000);
+    const res = await fetch(`https://api.github.com/repos/${repo}`, {
+      headers: { Accept: 'application/vnd.github+json' },
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+      signal: controller.signal
+    });
+    clearTimeout(timer);
+    if (res.ok) {
       const data = await res.json();
-      if (typeof data.stargazers_count === 'number') {
-        el.textContent = data.stargazers_count;
-        localStorage.setItem(cacheKey, JSON.stringify({ count: data.stargazers_count, ts: Date.now() }));
+      if (typeof data.stargazers_count === 'number' && data.stargazers_count >= 0) {
+        return data.stargazers_count;
       }
-    } catch {
-      // Keep snapshot value gracefully
     }
+  } catch {
+    // Fall through to CDN-cached Shields endpoint
   }
+
+  // Fallback: Shields.io JSON endpoint (no per-IP GitHub API rate limit)
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 6000);
+    const res = await fetch(`https://img.shields.io/github/stars/${repo}.json`, {
+      signal: controller.signal
+    });
+    clearTimeout(timer);
+    if (res.ok) {
+      const data = await res.json();
+      const raw = String(data.value || data.message || '').trim().toLowerCase();
+      if (/^\d+$/.test(raw)) return Number(raw);
+      const km = raw.match(/^([\d.]+)k$/);
+      if (km) return Math.round(parseFloat(km[1]) * 1000);
+    }
+  } catch {
+    // Fall back gracefully to data/stars.json snapshot
+  }
+  return null;
+}
+
+async function hydrateGitHubStars() {
+  const badges = Array.from(document.querySelectorAll('[data-gh-repo]'));
+  if (!badges.length) return;
+
+  // 1. Load server-synced data/stars.json (updated every 6h via GitHub Actions)
+  let syncedStars = {};
+  try {
+    const res = await fetch('data/stars.json', { cache: 'no-cache' });
+    if (res.ok) {
+      const payload = await res.json();
+      if (payload && payload.stars) syncedStars = payload.stars;
+    }
+  } catch {}
+
+  const CACHE_MS = 30 * 60 * 1000; // 30-minute client live cache
+
+  await Promise.allSettled(
+    badges.map(async (el) => {
+      const repo = el.dataset.ghRepo;
+      const cacheKey = `gh-stars-v2:${repo}`;
+      const syncedCount = typeof syncedStars[repo] === 'number' ? syncedStars[repo] : null;
+
+      if (syncedCount !== null) {
+        el.textContent = formatCount(syncedCount);
+      }
+
+      try {
+        const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+        if (cached && typeof cached.count === 'number' && Date.now() - cached.ts < CACHE_MS) {
+          el.textContent = formatCount(Math.max(cached.count, syncedCount ?? 0));
+          return;
+        }
+      } catch {}
+
+      const liveCount = await fetchRepoStarCount(repo);
+      if (typeof liveCount === 'number') {
+        el.textContent = formatCount(liveCount);
+        try {
+          localStorage.setItem(cacheKey, JSON.stringify({ count: liveCount, ts: Date.now() }));
+        } catch {}
+      }
+    })
+  );
 }
 
 /* ==========================================================================
@@ -163,18 +224,41 @@ function formatCount(num) {
   return new Intl.NumberFormat('en-US').format(n);
 }
 
-function renderFooterCounterHtml() {
-  const stats = state.visitStats;
-  const hiddenAttr = stats ? '' : ' hidden';
-  const uv = stats ? formatCount(Math.max(1, stats.site_uv)) : '—';
-  const pv = stats ? formatCount(Math.max(1, stats.site_pv)) : '—';
-  return `
-    <div class="visit-counter" data-visit-counter${hiddenAttr} title="Total unique visitors and page views">
-      <span class="visit-metric">${ICONS.users}<span data-visit-uv>${uv}</span> <span class="visit-label">Visitors</span></span>
-      <span class="visit-sep" aria-hidden="true">·</span>
-      <span class="visit-metric">${ICONS.eye}<span data-visit-pv>${pv}</span> <span class="visit-label">Views</span></span>
-    </div>
-  `;
+function syncVisitorMapVisibility(isHome) {
+  const wrap = document.getElementById('visitor-map-wrap');
+  const widget = document.getElementById('visitor-map-widget');
+  if (!wrap || !widget) return;
+  const hasWidget = Boolean(widget.querySelector('script, img, a, canvas, iframe, div, svg'));
+  wrap.hidden = !(isHome && hasWidget);
+}
+
+function updateFooter(view = 'home') {
+  const linksEl = document.getElementById('footer-links');
+  if (linksEl) {
+    if (view === 'home') {
+      linksEl.innerHTML = `
+        <a href="https://neuqrui.github.io/personal-page/" target="_blank" rel="noopener noreferrer">neuqrui.github.io</a>
+        <a href="https://github.com/neuqrui" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://scholar.google.com/citations?user=St1xlXQAAAAJ&hl=zh-CN" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+        <a href="https://huggingface.co/neuqrui" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+        <a href="#overview">Back to top ↑</a>
+      `;
+    } else if (view === 'article') {
+      linksEl.innerHTML = `
+        <a href="#overview">Home</a>
+        <a href="#research">Research</a>
+        <a href="#notes">Notes</a>
+        <a href="#/life">Life</a>
+      `;
+    } else {
+      linksEl.innerHTML = `
+        <a href="#overview">Home</a>
+        <a href="#research">Research</a>
+        <a href="#notes">Notes</a>
+      `;
+    }
+  }
+  syncVisitorMapVisibility(view === 'home');
 }
 
 function paintVisitStats(stats, updateArticleViews = false) {
@@ -644,27 +728,12 @@ function renderHomeView(scrollToId = null) {
         </div>
       </div>
     </section>
-
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <div class="footer-left">
-          <span>© 2026 Qirui Liu (刘骐瑞)</span>
-          ${renderFooterCounterHtml()}
-        </div>
-        <div class="footer-links">
-          <a href="https://neuqrui.github.io" target="_blank" rel="noopener noreferrer">neuqrui.github.io</a>
-          <a href="https://github.com/neuqrui" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://scholar.google.com/citations?user=St1xlXQAAAAJ&hl=zh-CN" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-          <a href="https://huggingface.co/neuqrui" target="_blank" rel="noopener noreferrer">Hugging Face</a>
-          <a href="#overview">Back to top ↑</a>
-        </div>
-      </div>
-    </footer>
   `;
 
   bindHomeInteractions();
   hydrateGitHubStars();
   setupHomeScrollSpy();
+  updateFooter('home');
   trackVisit('');
 
   if (scrollToId) {
@@ -855,24 +924,10 @@ async function renderMarkdownArticle({ post, markdown, isLocalDraft = false, col
         }
       </div>
     </article>
-
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <div class="footer-left">
-          <span>© 2026 Qirui Liu (刘骐瑞)</span>
-          ${renderFooterCounterHtml()}
-        </div>
-        <div class="footer-links">
-          <a href="#overview">Home</a>
-          <a href="#research">Research</a>
-          <a href="#notes">Notes</a>
-          <a href="#/life">Life</a>
-        </div>
-      </div>
-    </footer>
   `;
 
   window.scrollTo({ top: 0, behavior: 'instant' });
+  updateFooter('article');
   if (!isLocalDraft) {
     trackVisit(`${isLife ? 'life' : 'notes'}/${encodeURIComponent(post.slug)}`, { isArticle: true });
   }
@@ -1140,23 +1195,10 @@ function renderLifeIndexView() {
         }
       </div>
     </section>
-
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <div class="footer-left">
-          <span>© 2026 Qirui Liu (刘骐瑞)</span>
-          ${renderFooterCounterHtml()}
-        </div>
-        <div class="footer-links">
-          <a href="#overview">Home</a>
-          <a href="#research">Research</a>
-          <a href="#notes">Notes</a>
-        </div>
-      </div>
-    </footer>
   `;
 
   window.scrollTo({ top: 0, behavior: 'instant' });
+  updateFooter('life');
   trackVisit('life');
 }
 
