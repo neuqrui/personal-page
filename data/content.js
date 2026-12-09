@@ -123,6 +123,126 @@ export const SITE_DATA = {
 }`
     },
     {
+      id: "scope",
+      shortTitle: "SCOPE",
+      title: "SCOPE: Selective Critical-Step On-Policy Self-Distillation for Agentic Reinforcement Learning",
+      venue: "Preprint · 2026",
+      year: 2026,
+      type: "preprint",
+      featured: false,
+      topics: ["Agentic RL", "Self-Distillation"],
+      authors: [
+        { name: "Qirui Liu*", me: true },
+        { name: "Wei Cao*", me: false },
+        { name: "Yu Mi", me: false },
+        { name: "Yichen Sun", me: false },
+        { name: "Xuekun Zhang", me: false },
+        { name: "Lei Liu", me: false },
+        { name: "Yue Shen", me: false },
+        { name: "Zhixuan Chu", me: false }
+      ],
+      summary:
+        "Learns from self-generated, step-specific corrective skills with efficiency-aware GRPO to boost multi-turn agent success rates and cut redundant environment interactions.",
+      metricHighlight: "Critical-Step Self-Distillation for Agents",
+      image: "assets/scope-overview.png",
+      imageAlt:
+        "SCOPE overview: motivation, selective self-distillation and efficiency-aware GRPO, training dynamics, and task performance",
+      githubRepo: "neuqrui/SCOPE",
+      githubStarsSnapshot: 62,
+      links: [
+        { label: "Paper", href: "https://arxiv.org/abs/2610.38391", primary: true },
+        { label: "Code", href: "https://github.com/neuqrui/SCOPE", repo: "neuqrui/SCOPE", stars: 62 },
+        { label: "Project", href: "https://neuqrui.github.io/SCOPE-page/" },
+        { label: "Models & Data", href: "https://huggingface.co/collections/neuqrui/scope" },
+        { label: "Training Curves", href: "https://swanlab.cn/@67r/scope-exp/v1/vy74zd/overview" }
+      ],
+      bibtex: `@article{liu2026scope,
+  title   = {SCOPE: Selective Critical-Step On-Policy Self-Distillation for Agentic Reinforcement Learning},
+  author  = {Liu, Qirui and Cao, Wei and Mi, Yu and Sun, Yichen and Zhang, Xuekun and Liu, Lei and Shen, Yue and Chu, Zhixuan},
+  journal = {arXiv preprint arXiv:2610.38391},
+  year    = {2026}
+}`
+    },
+    {
+      id: "eopsa",
+      shortTitle: "EOPSA",
+      title: "EOPSA: Efficient On-Policy Self-Distilled Safety Alignment",
+      venue: "Preprint · 2026",
+      year: 2026,
+      type: "preprint",
+      featured: false,
+      topics: ["Safety Alignment", "Self-Distillation"],
+      authors: [
+        { name: "Qirui Liu", me: true },
+        { name: "Yichen Sun", me: false },
+        { name: "Yan Wang", me: false },
+        { name: "Yu Mi", me: false },
+        { name: "Wei Cao", me: false },
+        { name: "Yue Shen", me: false },
+        { name: "Zhixuan Chu", me: false },
+        { name: "Kui Ren", me: false }
+      ],
+      summary:
+        "Efficient on-policy safety distillation that halves rollout compute through adaptive scheduling and selectively updates only ~2% of safety-critical tokens while preserving general reasoning.",
+      metricHighlight: "2× Faster Rollout · ~2% Token Updates",
+      image: "assets/eopsa-method.svg",
+      imageAlt:
+        "EOPSA method: Adaptive Rollout Scheduling and Selective Distillation of safety-critical tokens",
+      githubRepo: "neuqrui/EOPSA",
+      githubStarsSnapshot: 27,
+      links: [
+        { label: "Paper", href: "https://arxiv.org/abs/2609.34519", primary: true },
+        { label: "Code", href: "https://github.com/neuqrui/EOPSA", repo: "neuqrui/EOPSA", stars: 27 },
+        { label: "Project", href: "https://neuqrui.github.io/EOPSA-page/" },
+        { label: "Models", href: "https://huggingface.co/collections/neuqrui/eopsa" }
+      ],
+      bibtex: `@article{liu2026eopsa,
+  title   = {EOPSA: Efficient On-Policy Self-Distilled Safety Alignment},
+  author  = {Liu, Qirui and Sun, Yichen and Wang, Yan and Mi, Yu and Cao, Wei and Shen, Yue and Chu, Zhixuan and Ren, Kui},
+  journal = {arXiv preprint arXiv:2609.34519},
+  year    = {2026}
+}`
+    },
+    {
+      id: "deshortcut",
+      shortTitle: "DeShortcut-Align",
+      title: "DeShortcut-Align: Decoupling Spurious Shortcuts for Robust Safety Alignment in Large Reasoning Models",
+      venue: "Preprint · 2026",
+      year: 2026,
+      type: "preprint",
+      featured: false,
+      topics: ["Safety Alignment", "Reasoning Models"],
+      authors: [
+        { name: "Qirui Liu", me: true },
+        { name: "Yichen Sun", me: false },
+        { name: "Yan Wang", me: false },
+        { name: "Zhixuan Chu", me: false },
+        { name: "Linbo Jiang", me: false },
+        { name: "Jianan Lin", me: false },
+        { name: "Kui Ren", me: false }
+      ],
+      summary:
+        "Uses sensitivity attribution, contrastive augmentation, and counterfactual consistency to decouple formatting and lexical shortcuts—improving safety robustness while sharply reducing over-refusal.",
+      metricHighlight: "Robust Safety · Lower Over-Refusal",
+      image: "assets/deshortcut-method.svg",
+      imageAlt:
+        "DeShortcut-Align method: sensitivity attribution, contrastive augmentation, and counterfactual consistency",
+      githubRepo: "neuqrui/DeShortcut-Align",
+      githubStarsSnapshot: 4,
+      links: [
+        { label: "Paper", href: "https://arxiv.org/abs/2609.34896", primary: true },
+        { label: "Code", href: "https://github.com/neuqrui/DeShortcut-Align", repo: "neuqrui/DeShortcut-Align", stars: 4 },
+        { label: "Project", href: "https://neuqrui.github.io/DeShortcut-Align-page/" },
+        { label: "PDF", href: "https://arxiv.org/pdf/2609.34896" }
+      ],
+      bibtex: `@article{liu2026deshortcut,
+  title   = {DeShortcut-Align: Decoupling Spurious Shortcuts for Robust Safety Alignment in Large Reasoning Models},
+  author  = {Liu, Qirui and Sun, Yichen and Wang, Yan and Chu, Zhixuan and Jiang, Linbo and Lin, Jianan and Ren, Kui},
+  journal = {arXiv preprint arXiv:2609.34896},
+  year    = {2026}
+}`
+    },
+    {
       id: "visor",
       shortTitle: "VISOR",
       title: "Safety Alignment for Reasoning Models via Segment-aware Reinforcement Learning with On-Policy Self-Reflective Distillation",
@@ -192,126 +312,6 @@ export const SITE_DATA = {
   title   = {SP-OPD: Safety-Preserving On-Policy Distillation via Gradient-Guided Token Masking},
   author  = {Sun, Yichen and Liu, Qirui and Wang, Yan and Zhang, Xuekun and Lin, Jianan and Jiang, Linbo and Chu, Zhixuan and Ren, Kui},
   journal = {arXiv preprint arXiv:2612.12969},
-  year    = {2026}
-}`
-    },
-    {
-      id: "eopsa",
-      shortTitle: "EOPSA",
-      title: "EOPSA: Efficient On-Policy Self-Distilled Safety Alignment",
-      venue: "Preprint · 2026",
-      year: 2026,
-      type: "preprint",
-      featured: false,
-      topics: ["Safety Alignment", "Self-Distillation"],
-      authors: [
-        { name: "Qirui Liu", me: true },
-        { name: "Yichen Sun", me: false },
-        { name: "Yan Wang", me: false },
-        { name: "Yu Mi", me: false },
-        { name: "Wei Cao", me: false },
-        { name: "Yue Shen", me: false },
-        { name: "Zhixuan Chu", me: false },
-        { name: "Kui Ren", me: false }
-      ],
-      summary:
-        "Efficient on-policy safety distillation that halves rollout compute through adaptive scheduling and selectively updates only ~2% of safety-critical tokens while preserving general reasoning.",
-      metricHighlight: "2× Faster Rollout · ~2% Token Updates",
-      image: "assets/eopsa-method.svg",
-      imageAlt:
-        "EOPSA method: Adaptive Rollout Scheduling and Selective Distillation of safety-critical tokens",
-      githubRepo: "neuqrui/EOPSA",
-      githubStarsSnapshot: 26,
-      links: [
-        { label: "Paper", href: "https://arxiv.org/abs/2609.34519", primary: true },
-        { label: "Code", href: "https://github.com/neuqrui/EOPSA", repo: "neuqrui/EOPSA", stars: 26 },
-        { label: "Project", href: "https://neuqrui.github.io/EOPSA-page/" },
-        { label: "Models", href: "https://huggingface.co/collections/neuqrui/eopsa" }
-      ],
-      bibtex: `@article{liu2026eopsa,
-  title   = {EOPSA: Efficient On-Policy Self-Distilled Safety Alignment},
-  author  = {Liu, Qirui and Sun, Yichen and Wang, Yan and Mi, Yu and Cao, Wei and Shen, Yue and Chu, Zhixuan and Ren, Kui},
-  journal = {arXiv preprint arXiv:2609.34519},
-  year    = {2026}
-}`
-    },
-    {
-      id: "scope",
-      shortTitle: "SCOPE",
-      title: "SCOPE: Selective Critical-Step On-Policy Self-Distillation for Agentic Reinforcement Learning",
-      venue: "Preprint · 2026",
-      year: 2026,
-      type: "preprint",
-      featured: false,
-      topics: ["Agentic RL", "Self-Distillation"],
-      authors: [
-        { name: "Qirui Liu*", me: true },
-        { name: "Wei Cao*", me: false },
-        { name: "Yu Mi", me: false },
-        { name: "Yichen Sun", me: false },
-        { name: "Xuekun Zhang", me: false },
-        { name: "Lei Liu", me: false },
-        { name: "Yue Shen", me: false },
-        { name: "Zhixuan Chu", me: false }
-      ],
-      summary:
-        "Learns from self-generated, step-specific corrective skills with efficiency-aware GRPO to boost multi-turn agent success rates and cut redundant environment interactions.",
-      metricHighlight: "Critical-Step Self-Distillation for Agents",
-      image: "assets/scope-overview.png",
-      imageAlt:
-        "SCOPE overview: motivation, selective self-distillation and efficiency-aware GRPO, training dynamics, and task performance",
-      githubRepo: "neuqrui/SCOPE",
-      githubStarsSnapshot: 48,
-      links: [
-        { label: "Paper", href: "https://arxiv.org/abs/2610.38391", primary: true },
-        { label: "Code", href: "https://github.com/neuqrui/SCOPE", repo: "neuqrui/SCOPE", stars: 48 },
-        { label: "Project", href: "https://neuqrui.github.io/SCOPE-page/" },
-        { label: "Models & Data", href: "https://huggingface.co/collections/neuqrui/scope" },
-        { label: "Training Curves", href: "https://swanlab.cn/@67r/scope-exp/v1/vy74zd/overview" }
-      ],
-      bibtex: `@article{liu2026scope,
-  title   = {SCOPE: Selective Critical-Step On-Policy Self-Distillation for Agentic Reinforcement Learning},
-  author  = {Liu, Qirui and Cao, Wei and Mi, Yu and Sun, Yichen and Zhang, Xuekun and Liu, Lei and Shen, Yue and Chu, Zhixuan},
-  journal = {arXiv preprint arXiv:2610.38391},
-  year    = {2026}
-}`
-    },
-    {
-      id: "deshortcut",
-      shortTitle: "DeShortcut-Align",
-      title: "DeShortcut-Align: Decoupling Spurious Shortcuts for Robust Safety Alignment in Large Reasoning Models",
-      venue: "Preprint · 2026",
-      year: 2026,
-      type: "preprint",
-      featured: false,
-      topics: ["Safety Alignment", "Reasoning Models"],
-      authors: [
-        { name: "Qirui Liu", me: true },
-        { name: "Yichen Sun", me: false },
-        { name: "Yan Wang", me: false },
-        { name: "Zhixuan Chu", me: false },
-        { name: "Linbo Jiang", me: false },
-        { name: "Jianan Lin", me: false },
-        { name: "Kui Ren", me: false }
-      ],
-      summary:
-        "Uses sensitivity attribution, contrastive augmentation, and counterfactual consistency to decouple formatting and lexical shortcuts—improving safety robustness while sharply reducing over-refusal.",
-      metricHighlight: "Robust Safety · Lower Over-Refusal",
-      image: "assets/deshortcut-method.svg",
-      imageAlt:
-        "DeShortcut-Align method: sensitivity attribution, contrastive augmentation, and counterfactual consistency",
-      githubRepo: "neuqrui/DeShortcut-Align",
-      githubStarsSnapshot: 3,
-      links: [
-        { label: "Paper", href: "https://arxiv.org/abs/2609.34896", primary: true },
-        { label: "Code", href: "https://github.com/neuqrui/DeShortcut-Align", repo: "neuqrui/DeShortcut-Align", stars: 3 },
-        { label: "Project", href: "https://neuqrui.github.io/DeShortcut-Align-page/" },
-        { label: "PDF", href: "https://arxiv.org/pdf/2609.34896" }
-      ],
-      bibtex: `@article{liu2026deshortcut,
-  title   = {DeShortcut-Align: Decoupling Spurious Shortcuts for Robust Safety Alignment in Large Reasoning Models},
-  author  = {Liu, Qirui and Sun, Yichen and Wang, Yan and Chu, Zhixuan and Jiang, Linbo and Lin, Jianan and Ren, Kui},
-  journal = {arXiv preprint arXiv:2609.34896},
   year    = {2026}
 }`
     },
