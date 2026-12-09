@@ -123,6 +123,79 @@ export const SITE_DATA = {
 }`
     },
     {
+      id: "visor",
+      shortTitle: "VISOR",
+      title: "Safety Alignment for Reasoning Models via Segment-aware Reinforcement Learning with On-Policy Self-Reflective Distillation",
+      venue: "Preprint · 2026",
+      year: 2026,
+      type: "preprint",
+      featured: false,
+      topics: ["Safety Alignment", "Self-Distillation", "Reasoning Models"],
+      authors: [
+        { name: "Yichen Sun*", me: false },
+        { name: "Qirui Liu*", me: true },
+        { name: "Licheng Pan", me: false },
+        { name: "Xuekun Zhang", me: false },
+        { name: "Lei Liu", me: false },
+        { name: "Yue Shen", me: false },
+        { name: "Zhixuan Chu", me: false }
+      ],
+      summary:
+        "Combines segment-aware reinforcement learning with verifier-grounded, instance-wise on-policy self-reflective distillation—evaluating reasoning and final-answer safety separately to deliver dense token-level safety alignment while preserving helpfulness and reasoning.",
+      metricHighlight: "Segment-Aware RL · Self-Reflective Distillation",
+      image: "assets/visor-method.png",
+      imageAlt:
+        "VISOR method overview: segment-aware verifiers for thinking and answer segments combined with instance-wise self-reflective on-policy distillation",
+      links: [
+        { label: "Paper", href: "https://arxiv.org/abs/2612.12990", primary: true },
+        { label: "alphaXiv", href: "https://www.alphaxiv.org/abs/2612.12990" },
+        { label: "PDF", href: "https://arxiv.org/pdf/2612.12990" }
+      ],
+      bibtex: `@article{sun2026visor,
+  title   = {Safety Alignment for Reasoning Models via Segment-aware Reinforcement Learning with On-Policy Self-Reflective Distillation},
+  author  = {Sun, Yichen and Liu, Qirui and Pan, Licheng and Zhang, Xuekun and Liu, Lei and Shen, Yue and Chu, Zhixuan},
+  journal = {arXiv preprint arXiv:2612.12990},
+  year    = {2026}
+}`
+    },
+    {
+      id: "sp-opd",
+      shortTitle: "SP-OPD",
+      title: "SP-OPD: Safety-Preserving On-Policy Distillation via Gradient-Guided Token Masking",
+      venue: "Preprint · 2026",
+      year: 2026,
+      type: "preprint",
+      featured: false,
+      topics: ["Safety Alignment", "Self-Distillation"],
+      authors: [
+        { name: "Yichen Sun*", me: false },
+        { name: "Qirui Liu*", me: true },
+        { name: "Yan Wang", me: false },
+        { name: "Xuekun Zhang", me: false },
+        { name: "Jianan Lin", me: false },
+        { name: "Linbo Jiang", me: false },
+        { name: "Zhixuan Chu", me: false },
+        { name: "Kui Ren", me: false }
+      ],
+      summary:
+        "Assesses the local safety impact of token-level KL terms using a safety reference gradient and selectively masks safety-conflicting distillation updates under supervision budgets, mitigating safety degradation while preserving downstream task utility.",
+      metricHighlight: "Gradient-Guided Token Masking for OPD",
+      image: "assets/sp-opd-method.png",
+      imageAlt:
+        "SP-OPD method overview: safety direction construction, token-level risk assessment, and budgeted token masking for on-policy distillation",
+      links: [
+        { label: "Paper", href: "https://arxiv.org/abs/2612.12969", primary: true },
+        { label: "alphaXiv", href: "https://www.alphaxiv.org/abs/2612.12969" },
+        { label: "PDF", href: "https://arxiv.org/pdf/2612.12969" }
+      ],
+      bibtex: `@article{sun2026spopd,
+  title   = {SP-OPD: Safety-Preserving On-Policy Distillation via Gradient-Guided Token Masking},
+  author  = {Sun, Yichen and Liu, Qirui and Wang, Yan and Zhang, Xuekun and Lin, Jianan and Jiang, Linbo and Chu, Zhixuan and Ren, Kui},
+  journal = {arXiv preprint arXiv:2612.12969},
+  year    = {2026}
+}`
+    },
+    {
       id: "eopsa",
       shortTitle: "EOPSA",
       title: "EOPSA: Efficient On-Policy Self-Distilled Safety Alignment",
