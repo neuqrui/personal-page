@@ -501,89 +501,104 @@ function renderHomeView(scrollToId = null) {
   const filteredNotes = getFilteredNotes();
 
   appEl.innerHTML = `
+    <div class="ocean" aria-hidden="true">
+      <div class="whale"><img src="assets/humpback.svg?v=9c9695338b" alt=""></div>
+      <div class="whale whale--far"><img src="assets/humpback.svg?v=9c9695338b" alt=""></div>
+    </div>
     <!-- Hero Showcase & About Me -->
     <section class="hero" id="overview">
-      <div class="hero-cover">
-        <div class="ocean" aria-hidden="true">
-          <div class="swimmer"><img src="assets/humpback.svg" alt=""></div>
-          <div class="swimmer calf"><img src="assets/humpback.svg" alt=""></div>
-        </div>
-        <div class="cover-copy">
-          <p class="cover-affiliation"><img src="assets/zju-emblem.svg" width="26" height="26" alt="">
-            <a href="${escapeHtml(profile.institutionUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(profile.institution)}</a>
-          </p>
-          <h1 class="cover-title">${escapeHtml(profile.nameEn)}<span lang="zh-CN">${escapeHtml(profile.nameZh)}</span></h1>
-          <p class="cover-role">${escapeHtml(profile.role)}</p>
-          <p class="cover-focus">Safety alignment, on-policy self-distillation, and reinforcement learning for language agents.</p>
-          <div class="cover-actions">
-            <a href="#research" class="pill-btn">Explore Research</a>
-            <a href="#notes" class="pill-btn">Technical Notes</a>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title">
+            ${escapeHtml(profile.nameEn)}<span class="hero-title-zh">${escapeHtml(profile.nameZh)}</span>
+          </h1>
+
+          <div class="about-me-block">
+            <h2 class="about-me-label">About Me</h2>
+            <p>
+              I am <strong>Qirui Liu (刘骐瑞)</strong>, a master’s student at the
+              <a href="${escapeHtml(profile.departmentUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(profile.department)}</a>,
+              <a href="${escapeHtml(profile.institutionUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(profile.institution)}</a>
+              (2026–Present), fortunate to be advised by
+              <a href="${escapeHtml(profile.advisor.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(profile.advisor.name)}</a>.
+              Previously, I studied Computer Science and Technology at
+              <a href="https://www.neuq.edu.cn/" target="_blank" rel="noopener noreferrer">Northeastern University</a>
+              (2022–2026), advised by
+              <a href="${escapeHtml(profile.prevAdvisor.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(profile.prevAdvisor.name)}</a>.
+            </p>
+            <p>
+              My research focuses on <strong>safety alignment of large reasoning models</strong>,
+              <strong>efficient on-policy self-distillation</strong>, and
+              <strong>reinforcement learning for language agents</strong>.
+              I am interested in how models can learn from their own experience to reason, interact, and align more effectively.
+            </p>
+            <p>
+              I was a <strong>Research Intern at TruthLab</strong> (2025–2026), working on reasoning-model safety alignment,
+              and previously a <strong>Research Intern at Wukong Lab</strong>, Northeastern University (2023–2025),
+              working on deep reinforcement learning and computer games.
+            </p>
+            <p class="about-me-connect">
+              Find my work on
+              <a href="https://scholar.google.com/citations?user=St1xlXQAAAAJ&hl=zh-CN" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+              and
+              <a href="https://github.com/neuqrui" target="_blank" rel="noopener noreferrer">GitHub</a>.
+            </p>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#research" class="pill-btn pill-btn--primary">Explore Research</a>
+            <a href="#notes" class="pill-btn pill-btn--secondary">Technical Notes</a>
+            ${profile.socials
+              .map(
+                (s) =>
+                  `<a href="${escapeHtml(s.href)}" class="pill-btn pill-btn--secondary" ${s.href.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''} aria-label="${escapeHtml(s.label)}">${ICONS[s.icon]}<span>${escapeHtml(s.label)}</span></a>`
+              )
+              .join('')}
           </div>
         </div>
-        <div class="portrait-profile">
-          <div class="portrait-print">
-            <img src="${escapeHtml(profile.portrait)}" alt="Portrait of ${escapeHtml(profile.nameEn)}" width="520" height="520" fetchpriority="high">
+
+        <aside class="hero-portrait-card" aria-label="Portrait and affiliation">
+          <div class="hero-portrait-wrap">
+            <img src="${escapeHtml(profile.portrait)}" alt="${escapeHtml(profile.nameEn)} (${escapeHtml(profile.nameZh)})" width="520" height="520" fetchpriority="high">
           </div>
           <div class="portrait-metrics">
             <a href="${escapeHtml(profile.socials.find(s => s.icon === 'scholar').href)}" target="_blank" rel="noopener noreferrer" data-profile-metric="citations" data-description="Google Scholar total citations">${ICONS.scholar} Citations <b>–</b></a>
             <a href="https://github.com/neuqrui?tab=repositories" target="_blank" rel="noopener noreferrer" data-profile-metric="stars" data-description="Stars received by owned public, non-fork GitHub repositories">${ICONS.github} Stars <b>–</b></a>
           </div>
-        </div>
-      </div>
-      <div class="profile-strip">
-        <div class="profile-socials">
-          ${profile.socials.filter((social) => social.icon !== 'mail').map((social) => `
-            <a href="${escapeHtml(social.href)}" class="social-link" target="_blank" rel="noopener noreferrer">
-              ${ICONS[social.icon]}<span>${escapeHtml(social.label)}</span>
+          <div class="portrait-role">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Master’s Student @ ZJU</span>
+          </div>
+          <div class="hero-affiliation-bar">
+            <a href="${escapeHtml(profile.institutionUrl)}" target="_blank" rel="noopener noreferrer" class="affiliation-chip">
+              <img src="assets/zju-emblem.svg" alt="Zhejiang University emblem" width="20" height="20">
+              <span>Zhejiang University</span>
             </a>
-          `).join('')}
-        </div>
-        <div class="profile-mail">
-          <a class="social-link" href="mailto:${escapeHtml(profile.email)}">${ICONS.mail} ${escapeHtml(profile.email)}</a>
-          <button class="profile-copy" type="button" data-copy-email="${escapeHtml(profile.email)}" aria-label="Copy email address" title="Copy email address">${ICONS.copy}</button>
-        </div>
+            <button type="button" class="pill-btn pill-btn--subtle" data-copy-email="${escapeHtml(profile.email)}">Copy Email</button>
+          </div>
+        </aside>
       </div>
-      <div class="overview-details">
-        <div class="about-me-block">
-          <h2 class="about-me-label">About Me</h2>
-          <p>
-            I am <strong>Qirui Liu (刘骐瑞)</strong>, a master’s student at the
-            <a href="${escapeHtml(profile.departmentUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(profile.department)}</a>,
-            <a href="${escapeHtml(profile.institutionUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(profile.institution)}</a>
-            (2026–Present), fortunate to be advised by
-            <a href="${escapeHtml(profile.advisor.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(profile.advisor.name)}</a>.
-            Previously, I studied Computer Science and Technology at
-            <a href="https://www.neuq.edu.cn/" target="_blank" rel="noopener noreferrer">Northeastern University</a>
-            (2022–2026), advised by
-            <a href="${escapeHtml(profile.prevAdvisor.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(profile.prevAdvisor.name)}</a>.
-          </p>
-          <p>
-            My research focuses on <strong>safety alignment of large reasoning models</strong>,
-            <strong>efficient on-policy self-distillation</strong>, and
-            <strong>reinforcement learning for language agents</strong>.
-            I am interested in how models can learn from their own experience to reason, interact, and align more effectively.
-          </p>
-          <p>
-            I was a <strong>Research Intern at TruthLab</strong> (2025–2026), working on reasoning-model safety alignment,
-            and previously a <strong>Research Intern at Wukong Lab</strong>, Northeastern University (2023–2025),
-            working on deep reinforcement learning and computer games.
-          </p>
-        </div>
-        <aside class="news-panel" aria-labelledby="news-heading">
-          <h2 class="news-panel-title" id="news-heading">Latest news</h2>
+
+      <!-- Recent Highlights / News -->
+      <div class="news-block" aria-label="Latest News">
+        <div class="news-panel">
+          <div class="news-panel-header">
+            <h2 class="news-panel-title"><span aria-hidden="true">🔥</span> News</h2>
+          </div>
           <ul class="news-list">
             ${news
               .map(
                 (n) => `
               <li class="news-list-item">
-                <span class="news-list-date">${escapeHtml(n.date)}</span>
-                <span class="news-list-body">${n.html}</span>
+                <span class="news-list-dot" aria-hidden="true"></span>
+                <span class="news-list-date">${escapeHtml(n.date)}:</span>
+                <span class="news-list-body"><span class="news-list-emoji" aria-hidden="true">${n.emoji}</span> ${n.html}</span>
               </li>
             `
               )
               .join('')}
           </ul>
-        </aside>
+        </div>
       </div>
     </section>
 

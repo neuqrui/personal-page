@@ -1,32 +1,81 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 126" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 282" fill="none">
   <defs>
-    <pattern id="back" width="35" height="12" patternUnits="userSpaceOnUse">
-      <rect width="35" height="12" fill="#7294bf" opacity=".32"/>
-      <text x="0" y="9" fill="#41689b" font-family="monospace" font-size="10" font-weight="bold">+%#x:</text>
+    <linearGradient id="skin" x1="0" y1="74" x2="22" y2="195" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#96c9ed"/>
+      <stop offset=".18" stop-color="#558fc1"/>
+      <stop offset=".48" stop-color="#385c98"/>
+      <stop offset=".79" stop-color="#354b81"/>
+      <stop offset="1" stop-color="#797cb9"/>
+    </linearGradient>
+    <linearGradient id="belly" x1="0" y1="0" x2=".15" y2="1">
+      <stop stop-color="#7496c6"/>
+      <stop offset=".6" stop-color="#c3d9ed"/>
+      <stop offset="1" stop-color="#eff2ff"/>
+    </linearGradient>
+    <linearGradient id="fin" x1="0" y1=".2" x2=".55" y2="1">
+      <stop stop-color="#284577"/>
+      <stop offset=".36" stop-color="#5f77ae"/>
+      <stop offset=".78" stop-color="#a6bce4"/>
+      <stop offset="1" stop-color="#edf4ff"/>
+    </linearGradient>
+    <linearGradient id="fluke" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#97c6e9"/>
+      <stop offset=".55" stop-color="#567db2"/>
+      <stop offset="1" stop-color="#283f74"/>
+    </linearGradient>
+    <pattern id="speckle" width="41" height="29" patternUnits="userSpaceOnUse">
+      <path d="M4 22h1m26-10h1M20 5h.5M14 18h.4M24 24h.1" stroke="#d3e4ff" stroke-linecap="round" stroke-width="1.8" opacity=".6"/>
+      <path d="M17 7h3m16 12h1M8 13h1" stroke="#334c80" stroke-linecap="round" stroke-width="1.3" opacity=".6"/>
     </pattern>
-    <pattern id="throat" width="22" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(12)">
-      <rect width="22" height="10" fill="#9bb0ce" opacity=".28"/>
-      <text x="0" y="8" fill="#54759d" font-family="monospace" font-size="9">:/;.</text>
-    </pattern>
-    <pattern id="flipper" width="24" height="10" patternUnits="userSpaceOnUse">
-      <rect width="24" height="10" fill="#6687b2" opacity=".35"/>
-      <text x="0" y="8" fill="#476b9d" font-family="monospace" font-size="9">*x+:</text>
-    </pattern>
+    <path id="body" d="M132 120Q176 118 209 108Q219 104 220 89Q231 89 243 101C310 84 403 59 482 85Q499 89 516 101Q529 111 525 128C520 154 489 177 449 186C348 211 262 159 202 145Q167 137 132 136Z"/>
+    <clipPath id="throat">
+      <path d="M199 136C290 153 348 170 410 156Q492 140 526 117C525 166 465 190 410 193C325 198 255 154 199 136Z"/>
+    </clipPath>
   </defs>
   <style>
-    .flukes { transform-origin: 78px 56px; animation: beat 2.7s ease-in-out infinite alternate; }
-    .fin { transform-origin: 195px 71px; animation: fan 3.7s ease-in-out infinite alternate; }
-    @keyframes beat { from {transform: rotate(-7deg)} to {transform: rotate(9deg)} }
-    @keyframes fan { from {transform: rotate(-4deg)} to {transform: rotate(6deg)} }
-    @media (prefers-reduced-motion: reduce) { .flukes, .fin { animation: none; } }
+    .tail { transform-origin: 149px 128px; animation: stroke 3.6s ease-in-out infinite alternate; }
+    .flukes { transform-origin: 71px 112px; animation: flick 3.6s -.6s ease-in-out infinite alternate; }
+    .pectoral { transform-origin: 364px 151px; animation: bank 5s ease-in-out infinite alternate; }
+    @keyframes stroke { from { transform: rotate(-10deg) } to { transform: rotate(10deg) } }
+    @keyframes flick { from { transform: rotate(-12deg) } to { transform: rotate(12deg) } }
+    @keyframes bank { from { transform: rotate(-5deg) } to { transform: rotate(7deg) } }
+    @media (prefers-reduced-motion: reduce) { .tail, .flukes, .pectoral { animation: none; } }
   </style>
-  <g class="flukes" fill="url(#back)">
-    <path d="M89 61C61 58 38 52 29 46C12 45 5 32 2 18C14 20 25 26 33 35C34 20 43 9 65 4C61 21 52 35 40 42C51 48 68 48 87 47Z"/>
+  <!-- Far flipper, tail stock and paired flukes -->
+  <path fill="url(#fluke)" d="M379 164Q395 215 347 245Q358 220 352 178Z"/>
+  <g class="tail">
+    <g class="flukes">
+      <path fill="url(#fluke)" d="M72 115C43 116 18 95 10 57Q35 62 54 81L62 88C69 64 100 47 132 50Q109 63 99 86Q93 104 72 115Z"/>
+      <path fill="#e0eefb" opacity=".73" d="M10 57Q26 104 71 111L60 114Q22 107 10 57M74 110Q92 93 95 83Q106 61 132 50Q109 65 99 86Q92 105 74 110"/>
+      <path fill="url(#speckle)" d="M16 65Q47 78 62 98Q84 61 116 57Q99 77 93 95Q68 122 43 102Z"/>
+    </g>
+    <path fill="url(#skin)" d="M55 97Q92 120 151 119L152 137Q96 134 62 113Z"/>
+    <path d="M68 112Q112 132 148 132" stroke="#d0dffa" stroke-width="3" opacity=".6"/>
   </g>
-  <path fill="url(#back)" d="M48 46C75 51 103 44 121 36Q131 31 133 20Q145 22 148 31C166 29 187 24 204 22C240 18 276 25 290 41C300 54 286 69 267 76C242 88 201 95 166 82C139 73 119 64 96 60Q70 55 48 53Z"/>
-  <path fill="url(#throat)" d="M112 59C151 64 192 82 228 74Q266 70 292 49C289 68 263 80 238 86C211 94 188 91 163 81Z"/>
-  <path class="fin" fill="url(#flipper)" d="M206 67C196 80 178 97 158 107Q131 122 113 122Q129 111 144 97C157 84 172 69 188 66Z"/>
-  <path stroke="#51769f" stroke-width="1.5" stroke-linecap="round" d="M228 63Q264 64 288 48"/>
-  <circle cx="225" cy="55" r="3.1" fill="#284871"/>
-  <circle cx="225.8" cy="54" r=".9" fill="#f4f8ff"/>
+  <use href="#body" fill="url(#skin)"/>
+  <use href="#body" fill="url(#speckle)" opacity=".6"/>
+  <path d="M166 121Q223 116 262 102C331 84 437 58 502 99C431 78 391 89 334 96Q248 113 166 121" fill="#c7e6ff" opacity=".38"/>
+  <path d="M251 119Q352 93 403 100Q362 103 319 117T251 119" fill="#9dccf8" opacity=".25"/>
+  <g clip-path="url(#throat)">
+    <path fill="url(#belly)" d="M191 110H529V199H191Z"/>
+    <g stroke="#6082b2" stroke-width="1.6" opacity=".75">
+      <path d="M201 135Q430 215 532 117"/>
+      <path d="M227 144Q426 223 532 122"/>
+      <path d="M251 155Q430 228 533 128"/>
+      <path d="M264 165Q441 228 535 134"/>
+      <path d="M282 176Q460 228 536 141"/>
+      <path d="M316 185Q463 226 538 147"/>
+    </g>
+  </g>
+  <path d="M405 151Q446 153 523 116" stroke="#223961" stroke-width="3" stroke-linecap="round"/>
+  <path d="M416 154Q460 152 519 121" stroke="#daeafd" stroke-width="2.5" opacity=".92"/>
+  <path d="M390 138Q402 132 415 137" stroke="#2c4575" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="404" cy="141" rx="5.6" ry="4" fill="#192d54"/>
+  <circle cx="406" cy="140" r="1.6" fill="white"/>
+  <path d="M460 92h1m13 3h1m12 2h1m10 5h1m-4 7h1m13-3h1m-46-7h1m-13-4h1" stroke="#c8e4fa" stroke-width="3" stroke-linecap="round"/>
+  <g class="pectoral">
+    <path fill="url(#fin)" d="M378 147C363 169 343 200 282 229Q239 250 202 251Q234 233 251 215L262 211L266 204L280 198L288 190Q313 174 336 151C351 139 369 139 378 147Z"/>
+    <path d="M205 250Q295 232 361 157Q344 201 282 230Q245 248 205 250" fill="#e6effd" opacity=".87"/>
+    <path d="M232 238h2m18-12h1m11-5h1m17-15h3m11-8h1m14-12h1m13-12h3" stroke="#d9edff" stroke-linecap="round" stroke-width="4"/>
+  </g>
 </svg>
