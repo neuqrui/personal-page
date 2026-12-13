@@ -501,17 +501,16 @@ function renderHomeView(scrollToId = null) {
   const filteredNotes = getFilteredNotes();
 
   appEl.innerHTML = `
-    <div class="ocean" aria-hidden="true">
-      <div class="whale"><img src="assets/humpback.svg?v=9c9695338b" alt=""></div>
-      <div class="whale whale--far"><img src="assets/humpback.svg?v=9c9695338b" alt=""></div>
-    </div>
     <!-- Hero Showcase & About Me -->
     <section class="hero" id="overview">
       <div class="hero-grid">
         <div class="hero-copy">
-          <h1 class="hero-title">
-            ${escapeHtml(profile.nameEn)}<span class="hero-title-zh">${escapeHtml(profile.nameZh)}</span>
-          </h1>
+          <div class="hero-heading">
+            <h1 class="hero-title">
+              ${escapeHtml(profile.nameEn)}<span class="hero-title-zh">${escapeHtml(profile.nameZh)}</span>
+            </h1>
+            <encounter-scene aria-hidden="true"></encounter-scene>
+          </div>
 
           <div class="about-me-block">
             <h2 class="about-me-label">About Me</h2>
