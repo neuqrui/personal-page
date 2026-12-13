@@ -581,22 +581,25 @@ function renderHomeView(scrollToId = null) {
       <!-- Recent Highlights / News -->
       <div class="news-block" aria-label="Latest News">
         <div class="news-panel">
-          <div class="news-panel-header">
-            <h2 class="news-panel-title"><span aria-hidden="true">🔥</span> News</h2>
+          <div class="news-copy">
+            <div class="news-panel-header">
+              <h2 class="news-panel-title"><span aria-hidden="true">🔥</span> News</h2>
+            </div>
+            <ul class="news-list">
+              ${news
+                .map(
+                  (n) => `
+                <li class="news-list-item">
+                  <span class="news-list-dot" aria-hidden="true"></span>
+                  <span class="news-list-date">${escapeHtml(n.date)}:</span>
+                  <span class="news-list-body"><span class="news-list-emoji" aria-hidden="true">${n.emoji}</span> ${n.html}</span>
+                </li>
+              `
+                )
+                .join('')}
+            </ul>
           </div>
-          <ul class="news-list">
-            ${news
-              .map(
-                (n) => `
-              <li class="news-list-item">
-                <span class="news-list-dot" aria-hidden="true"></span>
-                <span class="news-list-date">${escapeHtml(n.date)}:</span>
-                <span class="news-list-body"><span class="news-list-emoji" aria-hidden="true">${n.emoji}</span> ${n.html}</span>
-              </li>
-            `
-              )
-              .join('')}
-          </ul>
+          <ocean-piano role="group" aria-label="Sunrise piano"></ocean-piano>
         </div>
       </div>
     </section>
