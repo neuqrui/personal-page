@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 126" fill="none">
+  <defs>
+    <pattern id="back" width="35" height="12" patternUnits="userSpaceOnUse">
+      <rect width="35" height="12" fill="#7294bf" opacity=".32"/>
+      <text x="0" y="9" fill="#41689b" font-family="monospace" font-size="10" font-weight="bold">+%#x:</text>
+    </pattern>
+    <pattern id="throat" width="22" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(12)">
+      <rect width="22" height="10" fill="#9bb0ce" opacity=".28"/>
+      <text x="0" y="8" fill="#54759d" font-family="monospace" font-size="9">:/;.</text>
+    </pattern>
+    <pattern id="flipper" width="24" height="10" patternUnits="userSpaceOnUse">
+      <rect width="24" height="10" fill="#6687b2" opacity=".35"/>
+      <text x="0" y="8" fill="#476b9d" font-family="monospace" font-size="9">*x+:</text>
+    </pattern>
+  </defs>
+  <style>
+    .flukes { transform-origin: 78px 56px; animation: beat 2.7s ease-in-out infinite alternate; }
+    .fin { transform-origin: 195px 71px; animation: fan 3.7s ease-in-out infinite alternate; }
+    @keyframes beat { from {transform: rotate(-7deg)} to {transform: rotate(9deg)} }
+    @keyframes fan { from {transform: rotate(-4deg)} to {transform: rotate(6deg)} }
+    @media (prefers-reduced-motion: reduce) { .flukes, .fin { animation: none; } }
+  </style>
+  <g class="flukes" fill="url(#back)">
+    <path d="M89 61C61 58 38 52 29 46C12 45 5 32 2 18C14 20 25 26 33 35C34 20 43 9 65 4C61 21 52 35 40 42C51 48 68 48 87 47Z"/>
+  </g>
+  <path fill="url(#back)" d="M48 46C75 51 103 44 121 36Q131 31 133 20Q145 22 148 31C166 29 187 24 204 22C240 18 276 25 290 41C300 54 286 69 267 76C242 88 201 95 166 82C139 73 119 64 96 60Q70 55 48 53Z"/>
+  <path fill="url(#throat)" d="M112 59C151 64 192 82 228 74Q266 70 292 49C289 68 263 80 238 86C211 94 188 91 163 81Z"/>
+  <path class="fin" fill="url(#flipper)" d="M206 67C196 80 178 97 158 107Q131 122 113 122Q129 111 144 97C157 84 172 69 188 66Z"/>
+  <path stroke="#51769f" stroke-width="1.5" stroke-linecap="round" d="M228 63Q264 64 288 48"/>
+  <circle cx="225" cy="55" r="3.1" fill="#284871"/>
+  <circle cx="225.8" cy="54" r=".9" fill="#f4f8ff"/>
+</svg>

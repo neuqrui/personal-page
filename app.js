@@ -470,17 +470,23 @@ function renderNoteCard(post, basePath = '#/notes') {
   `;
 }
 
-// A family of Bézier curves forms the ridges behind the portrait.
-function renderContours() {
-  return Array.from({ length: 42 }, (_, index) => {
-    const depth = index / 41;
-    const lift = Math.sin(depth * Math.PI);
-    const y = 176 + depth * 256;
-    const path = `M -60 ${y + 182} C 165 ${y + 218}, 240 ${y - 36 * lift}, 420 ${y + 54}
-      S 682 ${y - 280 * lift}, 862 ${y - 88}
-      S 1082 ${y + 82 * lift}, 1260 ${y - 182}`;
-    return `<path d="${path}"/>`;
-  }).join('');
+// The scheduled snapshot can be newer than the last Pages deployment.
+async function hydrateProfileMetrics() {
+  const badges = document.querySelectorAll('[data-profile-metric]');
+  for (const source of ['data/profile-metrics.json', 'https://raw.githubusercontent.com/neuqrui/personal-page/main/data/profile-metrics.json']) {
+    try {
+      const response = await fetch(source, { signal: AbortSignal.timeout(5000), cache: 'no-cache' });
+      if (!response.ok) continue;
+      const snapshot = await response.json();
+      for (const badge of badges) {
+        const metric = snapshot[badge.dataset.profileMetric];
+        if (!Number.isSafeInteger(metric?.count) || metric.count < 0 || metric.asOf < (badge.dataset.asOf || '')) continue;
+        badge.querySelector('b').textContent = metric.count.toLocaleString('en-US');
+        badge.dataset.asOf = metric.asOf;
+        badge.title = `${badge.dataset.description} · ${metric.asOf}`;
+      }
+    } catch { /* Keep the last available count. */ }
+  }
 }
 
 function renderHomeView(scrollToId = null) {
@@ -498,10 +504,9 @@ function renderHomeView(scrollToId = null) {
     <!-- Hero Showcase & About Me -->
     <section class="hero" id="overview">
       <div class="hero-cover">
-        <div class="landscape" aria-hidden="true">
-          <svg viewBox="0 0 1200 430" preserveAspectRatio="none" focusable="false">
-            ${renderContours()}
-          </svg>
+        <div class="ocean" aria-hidden="true">
+          <div class="swimmer"><img src="assets/humpback.svg" alt=""></div>
+          <div class="swimmer calf"><img src="assets/humpback.svg" alt=""></div>
         </div>
         <div class="cover-copy">
           <p class="cover-affiliation"><img src="assets/zju-emblem.svg" width="26" height="26" alt="">
@@ -515,8 +520,14 @@ function renderHomeView(scrollToId = null) {
             <a href="#notes" class="pill-btn">Technical Notes</a>
           </div>
         </div>
-        <div class="portrait-print">
-          <img src="${escapeHtml(profile.portrait)}" alt="Portrait of ${escapeHtml(profile.nameEn)}" width="520" height="520" fetchpriority="high">
+        <div class="portrait-profile">
+          <div class="portrait-print">
+            <img src="${escapeHtml(profile.portrait)}" alt="Portrait of ${escapeHtml(profile.nameEn)}" width="520" height="520" fetchpriority="high">
+          </div>
+          <div class="portrait-metrics">
+            <a href="${escapeHtml(profile.socials.find(s => s.icon === 'scholar').href)}" target="_blank" rel="noopener noreferrer" data-profile-metric="citations" data-description="Google Scholar total citations">${ICONS.scholar} Citations <b>–</b></a>
+            <a href="https://github.com/neuqrui?tab=repositories" target="_blank" rel="noopener noreferrer" data-profile-metric="stars" data-description="Stars received by owned public, non-fork GitHub repositories">${ICONS.github} Stars <b>–</b></a>
+          </div>
         </div>
       </div>
       <div class="profile-strip">
@@ -748,20 +759,7 @@ function renderHomeView(scrollToId = null) {
 }
 
 function bindHomeInteractions() {
-  const cover = document.querySelector('.hero-cover');
-  const motionAllowed = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-  cover.addEventListener('pointermove', (event) => {
-    if (!motionAllowed.matches) return;
-    const bounds = cover.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-    cover.style.setProperty('--drift-x', `${x * 22}px`);
-    cover.style.setProperty('--drift-y', `${y * 14}px`);
-  });
-  cover.addEventListener('pointerleave', () => {
-    cover.style.removeProperty('--drift-x');
-    cover.style.removeProperty('--drift-y');
-  });
+  hydrateProfileMetrics();
 
   // Research filter buttons
   document.querySelectorAll('[data-research-filter]').forEach((btn) => {
