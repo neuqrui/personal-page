@@ -746,7 +746,8 @@ function renderHomeView(scrollToId = null) {
     <section class="band band--alt band--tight" id="contact">
       <div class="container">
         <div class="contact-card">
-          <div>
+          <moonlit-bay aria-hidden="true"></moonlit-bay>
+          <div class="contact-info">
             <h2>Contact</h2>
             <p>Always happy to chat about large reasoning model safety, on-policy self-distillation, and agentic RL systems.</p>
           </div>

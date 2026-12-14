@@ -54,6 +54,21 @@ void main(){vec2 q=gl_PointCoord-.5; float d=dot(q,q); gl_FragColor=vec4(ink.rgb
 const keys = 'ASDFGHJK';
 const notes = [38, 45, 50, 54, 57, 62, 64, 69];
 const pitches = ['D2', 'A2', 'D3', 'F♯3', 'A3', 'D4', 'E4', 'A4'];
+// D major. Repeated letters reprise the same note, even across syllables.
+// Each group starts with a quiet open fifth. Rhythm is in eighth notes.
+const melody = { w: 62, o: 66, z: 69, h: 66, e: 62, n: 66, d: 64, x: 66, i: 69, a: 71, g: 64, l: 64 };
+const syllables = [
+  { word: 'wo',    bass: 50, beats: [0, 2] },
+  { word: 'zhen',  bass: 47, beats: [4, 5, 6, 7] },
+  { word: 'de',    bass: 43, beats: [8, 10] },
+  { word: 'xiang', bass: 47, beats: [12, 13, 14, 16, 17] },
+  { word: 'ni',    bass: 45, beats: [18, 20] },
+  { word: 'le',    bass: 50, beats: [22, 24] }
+];
+const score = syllables.flatMap(({ word, bass, beats }, group) =>
+  [...word].map((letter, i) => ({ letter, group, bass: i === 0 ? bass : null, beat: beats[i] }))
+);
+const eighth = 340;
 const partials = [[1, 1], [2.001, .43], [3.005, .18], [4.013, .085], [5.023, .047], [7.06, .027], [1.002, .25]];
 
 // Start audio on the first gesture only. A small impulse response gives the
@@ -85,18 +100,18 @@ function createPiano() {
   compressor.connect(output).connect(context.destination);
 
   return {
-    play(index) {
+    play(midi, position, volume = .205, length = 3.5) {
       if (context.state !== 'running') context.resume();
       const now = context.currentTime;
-      const frequency = 440 * 2 ** ((notes[index] - 69) / 12);
+      const frequency = 440 * 2 ** ((midi - 69) / 12);
       const pan = context.createStereoPanner();
-      pan.pan.value = (index - 3.5) * .105;
+      pan.pan.value = position;
       pan.connect(bus);
       for (const [ratio, weight] of partials) {
         const tone = context.createOscillator();
         const envelope = context.createGain();
-        const life = 3.5 / (1 + (ratio - 1) * .44);
-        const peak = .205 * weight;
+        const life = length / (1 + (ratio - 1) * .44);
+        const peak = volume * weight;
         tone.frequency.value = frequency * ratio;
         envelope.gain.setValueAtTime(0, now);
         envelope.gain.linearRampToValueAtTime(peak, now + .009);
@@ -207,8 +222,10 @@ class OceanPiano extends HTMLElement {
         <canvas class="spray"></canvas>
       </div>
       <div class="piano-tools">
-        <span>Play the keys to raise the sun</span>
-        <button type="button" aria-label="Mute piano" title="Mute piano">
+        <span class="piano-invite">Play for sunrise</span>
+        <button type="button" class="tune-toggle" title="Type wo zhen de xiang ni le or tap the syllables" aria-pressed="false">♫ Melody</button>
+        <button type="button" class="tune-demo" hidden>▶ Demo</button>
+        <button type="button" class="piano-sound" aria-label="Mute piano" title="Mute piano">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M3 9h4l5-4v14l-5-4H3Z"/>
             <path class="speaker" d="M16 8q4 4 0 8m3-11q7 7 0 14"/>
@@ -217,6 +234,9 @@ class OceanPiano extends HTMLElement {
       </div>
       <div class="piano-keys">
         ${[...keys].map((key, i) => `<button type="button" aria-label="${key}, ${pitches[i]}" aria-keyshortcuts="${key}" title="${pitches[i]}">${key}</button>`).join('')}
+      </div>
+      <div class="tune-words" role="group" aria-label="Type each letter or tap a syllable" hidden>
+        ${syllables.map(({ word }) => `<button type="button" aria-label="${word}">${[...word].map(letter => `<span>${letter}</span>`).join('')}</button>`).join('')}
       </div>`;
 
     const controller = new AbortController();
@@ -227,7 +247,13 @@ class OceanPiano extends HTMLElement {
     const ctx = spray.getContext('2d');
     const sky = this.querySelector('.piano-sky');
     const heading = this.closest('.hero').querySelector('.hero-heading');
-    const sound = this.querySelector('.piano-tools button');
+    const sound = this.querySelector('.piano-sound');
+    const toggle = this.querySelector('.tune-toggle');
+    const demo = this.querySelector('.tune-demo');
+    const invite = this.querySelector('.piano-invite');
+    const keyboard = this.querySelector('.piano-keys');
+    const words = this.querySelector('.tune-words');
+    const letters = [...words.querySelectorAll('span')];
     const buttons = [...this.querySelectorAll('.piano-keys button')];
     const hits = new Float32Array(6 * 4).fill(-10);
     const particles = [];
@@ -299,19 +325,15 @@ class OceanPiano extends HTMLElement {
       }
     }
 
-    function play(index) {
-      if (!muted) {
-        audio ??= createPiano();
-        audio?.play(index);
-      }
-      const button = buttons[index];
+    function illuminate(button, low, brightness) {
       button.classList.add('lit');
       clearTimeout(button.release);
       button.release = setTimeout(() => button.classList.remove('lit'), 310);
-      target = Math.min(1, target + .125);
+      target = brightness;
       heading.style.setProperty('--sunlight', target);
       clearTimeout(sunset);
       sunset = setTimeout(() => {
+        endTyping();
         target = 0;
         heading.style.removeProperty('--sunlight');
         sync();
@@ -321,7 +343,6 @@ class OceanPiano extends HTMLElement {
         sync();
         return;
       }
-      const low = index < 4;
       const keyBounds = button.getBoundingClientRect();
       const u = (keyBounds.left + keyBounds.width / 2 - spray.getBoundingClientRect().left) / width;
       hits.copyWithin(4, 0);
@@ -334,6 +355,96 @@ class OceanPiano extends HTMLElement {
         });
       }
     }
+
+    function play(index) {
+      if (!muted) {
+        audio ??= createPiano();
+        audio?.play(notes[index], (index - 3.5) * .105);
+      }
+      illuminate(buttons[index], index < 4, Math.min(1, target + .125));
+    }
+
+    let next = 0;
+    let timer;
+    let previewing = false;
+    let pendingW = false;
+    let typing = false;
+
+    function endTyping() {
+      pendingW = false;
+      typing = false;
+    }
+
+    function stopPreview() {
+      clearTimeout(timer);
+      previewing = false;
+      demo.textContent = '▶ Demo';
+    }
+
+    function markProgress() {
+      letters.forEach((element, i) => {
+        element.classList.toggle('played', i < next);
+        element.classList.toggle('next', i === next);
+      });
+    }
+
+    function setTune(enabled) {
+      stopPreview();
+      endTyping();
+      next = 0;
+      keyboard.hidden = enabled;
+      invite.hidden = enabled;
+      demo.hidden = !enabled;
+      words.hidden = !enabled;
+      toggle.setAttribute('aria-pressed', String(enabled));
+      toggle.textContent = enabled ? '‹ Free play' : '♫ Melody';
+      markProgress();
+    }
+
+    function strike(index, key = letters[index]) {
+      const { letter, bass } = score[index];
+      if (!muted) {
+        audio ??= createPiano();
+        const ending = index === score.length - 1;
+        audio?.play(melody[letter], .08, .155, ending ? 3.9 : 1.65);
+        if (bass) {
+          audio?.play(bass, -.24, .075, 2.65);
+          audio?.play(bass + 7, -.13, .043, 2.15);
+        }
+      }
+      illuminate(key, Boolean(bass), (index + 1) / score.length);
+      next = index + 1;
+      typing = !previewing && next < score.length;
+      markProgress();
+    }
+
+    // Schedule from a fixed origin so pauses between words do not drift.
+    function preview(start, end) {
+      stopPreview();
+      previewing = true;
+      demo.textContent = '■ Stop';
+      const origin = performance.now();
+      function advance(index) {
+        strike(index);
+        if (index + 1 === end) {
+          stopPreview();
+          return;
+        }
+        const offset = (score[index + 1].beat - score[start].beat) * eighth;
+        timer = setTimeout(() => advance(index + 1), Math.max(0, origin + offset - performance.now()));
+      }
+      advance(start);
+    }
+
+    toggle.addEventListener('click', () => setTune(words.hidden), { signal });
+    demo.addEventListener('click', () => {
+      if (previewing) stopPreview();
+      else preview(0, score.length);
+    }, { signal });
+    [...words.children].forEach((button, group) => {
+      const start = score.findIndex(note => note.group === group);
+      button.addEventListener('click', () => preview(start, start + syllables[group].word.length), { signal });
+    });
 
     buttons.forEach((button, index) => {
       button.addEventListener('pointerdown', event => {
@@ -351,14 +462,49 @@ class OceanPiano extends HTMLElement {
       audio?.close();
       audio = null;
     }, { signal });
+    document.addEventListener('pointerdown', endTyping, { signal });
+    window.addEventListener('blur', endTyping, { signal });
     document.addEventListener('keydown', event => {
-      if (event.defaultPrevented || event.repeat || event.isComposing || event.metaKey ||
+      if (event.key === 'Tab') endTyping();
+      if (event.defaultPrevented || event.isComposing || event.metaKey ||
           event.ctrlKey || event.altKey || event.shiftKey || event.target.isContentEditable ||
           event.target.closest?.('input, textarea, select, [role="textbox"]') ||
           document.querySelector('.modal-backdrop:not([hidden]), #mobile-nav:not([hidden])')) return;
-      const letter = event.code?.startsWith('Key') ? event.code.slice(3) : event.key.toUpperCase();
-      const index = keys.indexOf(letter);
-      if (letter.length === 1 && index >= 0) play(index);
+      if (event.key === ' ' && typing) {
+        event.preventDefault();
+        return;
+      }
+      if (event.repeat) return;
+      if (event.key === 'Escape') {
+        setTune(false);
+        return;
+      }
+      const letter = (event.code?.startsWith('Key') ? event.code.slice(3) : event.key).toLowerCase();
+      if (!/^[a-z]$/.test(letter)) return;
+
+      if (words.hidden && letter === 'w') {
+        // Let "wo" start the tune directly, without requiring a mode switch.
+        pendingW = true;
+        strike(0, buttons[5]);
+        return;
+      }
+      if (pendingW && letter === 'o') {
+        setTune(true);
+        next = 1;
+      }
+      if (pendingW) endTyping();
+      if (!words.hidden) {
+        stopPreview();
+        if (letter === 'w') next = 0;
+        if (score[next]?.letter === letter) strike(next);
+        return;
+      }
+      const index = keys.indexOf(letter.toUpperCase());
+      if (index >= 0) play(index);
+    }, { signal });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopPreview();
     }, { signal });
 
     const resize = new ResizeObserver(() => {
@@ -395,7 +541,8 @@ class OceanPiano extends HTMLElement {
       cancelAnimationFrame(frame);
       clearTimeout(sunset);
       heading.style.removeProperty('--sunlight');
-      buttons.forEach(button => clearTimeout(button.release));
+      stopPreview();
+      [...buttons, ...letters].forEach(button => clearTimeout(button.release));
       resize.disconnect();
       observer.disconnect();
       audio?.close();
