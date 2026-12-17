@@ -1,4 +1,4 @@
-import { SITE_DATA } from './data/content.js';
+import { SITE_DATA } from './data/content.js?v=a7738b9034';
 
 /* ==========================================================================
    App State

@@ -46,6 +46,11 @@ export const SITE_DATA = {
 
   news: [
     {
+      date: "2026.12",
+      emoji: "🎉",
+      html: '<a href="https://arxiv.org/abs/2609.34519" target="_blank" rel="noopener noreferrer">EOPSA</a> and <a href="https://arxiv.org/abs/2609.34896" target="_blank" rel="noopener noreferrer">DeShortcut-Align</a> were both accepted at <strong>ICLR 2027</strong>!'
+    },
+    {
       date: "2026.11",
       emoji: "🚀",
       html: 'We released <a href="https://modelscope.cn/models/neu67r/Saferl-DeepSeek-R1-671B" target="_blank" rel="noopener noreferrer">Saferl-DeepSeek-R1-671B</a>, a safety-aligned DeepSeek-R1-671B model, as part of our <strong>SAVeR²</strong> results, demonstrating safety alignment at the <strong>671B scale</strong>.'
@@ -85,6 +90,87 @@ export const SITE_DATA = {
   ],
 
   papers: [
+    {
+      id: "eopsa",
+      shortTitle: "EOPSA",
+      title: "EOPSA: Efficient On-Policy Self-Distilled Safety Alignment",
+      venue: "ICLR 2027",
+      year: 2027,
+      type: "publication",
+      featured: true,
+      topics: ["Safety Alignment", "Self-Distillation"],
+      authors: [
+        { name: "Qirui Liu", me: true },
+        { name: "Yichen Sun", me: false },
+        { name: "Yan Wang", me: false },
+        { name: "Yu Mi", me: false },
+        { name: "Wei Cao", me: false },
+        { name: "Yue Shen", me: false },
+        { name: "Zhixuan Chu", me: false },
+        { name: "Kui Ren", me: false }
+      ],
+      summary:
+        "Efficient on-policy safety distillation that halves rollout compute through adaptive scheduling and selectively updates only ~2% of safety-critical tokens while preserving general reasoning.",
+      metricHighlight: "2× Faster Rollout · ~2% Token Updates",
+      image: "assets/eopsa-method.svg",
+      imageAlt:
+        "EOPSA method: Adaptive Rollout Scheduling and Selective Distillation of safety-critical tokens",
+      githubRepo: "neuqrui/EOPSA",
+      githubStarsSnapshot: 27,
+      links: [
+        { label: "Paper", href: "https://arxiv.org/abs/2609.34519", primary: true },
+        { label: "Code", href: "https://github.com/neuqrui/EOPSA", repo: "neuqrui/EOPSA", stars: 27 },
+        { label: "Project", href: "https://neuqrui.github.io/EOPSA-page/" },
+        { label: "Models", href: "https://huggingface.co/collections/neuqrui/eopsa" }
+      ],
+      bibtex: `@inproceedings{liu2027eopsa,
+  title     = {EOPSA: Efficient On-Policy Self-Distilled Safety Alignment},
+  author    = {Liu, Qirui and Sun, Yichen and Wang, Yan and Mi, Yu and Cao, Wei and Shen, Yue and Chu, Zhixuan and Ren, Kui},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027},
+  url       = {https://arxiv.org/abs/2609.34519}
+}`
+    },
+    {
+      id: "deshortcut",
+      shortTitle: "DeShortcut-Align",
+      title: "DeShortcut-Align: Decoupling Spurious Shortcuts for Robust Safety Alignment in Large Reasoning Models",
+      venue: "ICLR 2027",
+      year: 2027,
+      type: "publication",
+      featured: true,
+      topics: ["Safety Alignment", "Reasoning Models"],
+      authors: [
+        { name: "Qirui Liu", me: true },
+        { name: "Yichen Sun", me: false },
+        { name: "Yan Wang", me: false },
+        { name: "Zhixuan Chu", me: false },
+        { name: "Linbo Jiang", me: false },
+        { name: "Jianan Lin", me: false },
+        { name: "Kui Ren", me: false }
+      ],
+      summary:
+        "Uses sensitivity attribution, contrastive augmentation, and counterfactual consistency to decouple formatting and lexical shortcuts—improving safety robustness while sharply reducing over-refusal.",
+      metricHighlight: "Robust Safety · Lower Over-Refusal",
+      image: "assets/deshortcut-method.svg",
+      imageAlt:
+        "DeShortcut-Align method: sensitivity attribution, contrastive augmentation, and counterfactual consistency",
+      githubRepo: "neuqrui/DeShortcut-Align",
+      githubStarsSnapshot: 4,
+      links: [
+        { label: "Paper", href: "https://arxiv.org/abs/2609.34896", primary: true },
+        { label: "Code", href: "https://github.com/neuqrui/DeShortcut-Align", repo: "neuqrui/DeShortcut-Align", stars: 4 },
+        { label: "Project", href: "https://neuqrui.github.io/DeShortcut-Align-page/" },
+        { label: "PDF", href: "https://arxiv.org/pdf/2609.34896" }
+      ],
+      bibtex: `@inproceedings{liu2027deshortcut,
+  title     = {DeShortcut-Align: Decoupling Spurious Shortcuts for Robust Safety Alignment in Large Reasoning Models},
+  author    = {Liu, Qirui and Sun, Yichen and Wang, Yan and Chu, Zhixuan and Jiang, Linbo and Lin, Jianan and Ren, Kui},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027},
+  url       = {https://arxiv.org/abs/2609.34896}
+}`
+    },
     {
       id: "saver",
       shortTitle: "SAVeR²",
@@ -160,85 +246,6 @@ export const SITE_DATA = {
   title   = {SCOPE: Selective Critical-Step On-Policy Self-Distillation for Agentic Reinforcement Learning},
   author  = {Liu, Qirui and Cao, Wei and Mi, Yu and Sun, Yichen and Zhang, Xuekun and Liu, Lei and Shen, Yue and Chu, Zhixuan},
   journal = {arXiv preprint arXiv:2610.38391},
-  year    = {2026}
-}`
-    },
-    {
-      id: "eopsa",
-      shortTitle: "EOPSA",
-      title: "EOPSA: Efficient On-Policy Self-Distilled Safety Alignment",
-      venue: "Preprint · 2026",
-      year: 2026,
-      type: "preprint",
-      featured: false,
-      topics: ["Safety Alignment", "Self-Distillation"],
-      authors: [
-        { name: "Qirui Liu", me: true },
-        { name: "Yichen Sun", me: false },
-        { name: "Yan Wang", me: false },
-        { name: "Yu Mi", me: false },
-        { name: "Wei Cao", me: false },
-        { name: "Yue Shen", me: false },
-        { name: "Zhixuan Chu", me: false },
-        { name: "Kui Ren", me: false }
-      ],
-      summary:
-        "Efficient on-policy safety distillation that halves rollout compute through adaptive scheduling and selectively updates only ~2% of safety-critical tokens while preserving general reasoning.",
-      metricHighlight: "2× Faster Rollout · ~2% Token Updates",
-      image: "assets/eopsa-method.svg",
-      imageAlt:
-        "EOPSA method: Adaptive Rollout Scheduling and Selective Distillation of safety-critical tokens",
-      githubRepo: "neuqrui/EOPSA",
-      githubStarsSnapshot: 27,
-      links: [
-        { label: "Paper", href: "https://arxiv.org/abs/2609.34519", primary: true },
-        { label: "Code", href: "https://github.com/neuqrui/EOPSA", repo: "neuqrui/EOPSA", stars: 27 },
-        { label: "Project", href: "https://neuqrui.github.io/EOPSA-page/" },
-        { label: "Models", href: "https://huggingface.co/collections/neuqrui/eopsa" }
-      ],
-      bibtex: `@article{liu2026eopsa,
-  title   = {EOPSA: Efficient On-Policy Self-Distilled Safety Alignment},
-  author  = {Liu, Qirui and Sun, Yichen and Wang, Yan and Mi, Yu and Cao, Wei and Shen, Yue and Chu, Zhixuan and Ren, Kui},
-  journal = {arXiv preprint arXiv:2609.34519},
-  year    = {2026}
-}`
-    },
-    {
-      id: "deshortcut",
-      shortTitle: "DeShortcut-Align",
-      title: "DeShortcut-Align: Decoupling Spurious Shortcuts for Robust Safety Alignment in Large Reasoning Models",
-      venue: "Preprint · 2026",
-      year: 2026,
-      type: "preprint",
-      featured: false,
-      topics: ["Safety Alignment", "Reasoning Models"],
-      authors: [
-        { name: "Qirui Liu", me: true },
-        { name: "Yichen Sun", me: false },
-        { name: "Yan Wang", me: false },
-        { name: "Zhixuan Chu", me: false },
-        { name: "Linbo Jiang", me: false },
-        { name: "Jianan Lin", me: false },
-        { name: "Kui Ren", me: false }
-      ],
-      summary:
-        "Uses sensitivity attribution, contrastive augmentation, and counterfactual consistency to decouple formatting and lexical shortcuts—improving safety robustness while sharply reducing over-refusal.",
-      metricHighlight: "Robust Safety · Lower Over-Refusal",
-      image: "assets/deshortcut-method.svg",
-      imageAlt:
-        "DeShortcut-Align method: sensitivity attribution, contrastive augmentation, and counterfactual consistency",
-      githubRepo: "neuqrui/DeShortcut-Align",
-      githubStarsSnapshot: 4,
-      links: [
-        { label: "Paper", href: "https://arxiv.org/abs/2609.34896", primary: true },
-        { label: "Code", href: "https://github.com/neuqrui/DeShortcut-Align", repo: "neuqrui/DeShortcut-Align", stars: 4 },
-        { label: "Project", href: "https://neuqrui.github.io/DeShortcut-Align-page/" },
-        { label: "PDF", href: "https://arxiv.org/pdf/2609.34896" }
-      ],
-      bibtex: `@article{liu2026deshortcut,
-  title   = {DeShortcut-Align: Decoupling Spurious Shortcuts for Robust Safety Alignment in Large Reasoning Models},
-  author  = {Liu, Qirui and Sun, Yichen and Wang, Yan and Chu, Zhixuan and Jiang, Linbo and Lin, Jianan and Ren, Kui},
-  journal = {arXiv preprint arXiv:2609.34896},
   year    = {2026}
 }`
     },
