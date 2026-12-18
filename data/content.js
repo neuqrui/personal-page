@@ -8,7 +8,7 @@ export const SITE_DATA = {
     department: "College of Computer Science and Technology",
     departmentUrl: "https://www.cs.zju.edu.cn/",
     advisor: {
-      name: "Dr. Zhixuan Chu",
+      name: "Prof. Zhixuan Chu",
       url: "https://scholar.google.com/citations?hl=zh-CN&user=a4IuTngAAAAJ"
     },
     prevAdvisor: {
@@ -19,7 +19,7 @@ export const SITE_DATA = {
     portrait: "assets/portrait.png",
     tagline: "Advancing safe, efficient reasoning and agentic intelligence.",
     summary:
-      "I am a Master’s student at Zhejiang University advised by Dr. Zhixuan Chu. My research focuses on safety alignment of large reasoning models, efficient on-policy self-distillation, and reinforcement learning for language agents—exploring how models learn from their own experience to reason, interact, and align reliably.",
+      "I am a Master’s student at Zhejiang University advised by Prof. Zhixuan Chu. My research focuses on safety alignment of large reasoning models, efficient on-policy self-distillation, and reinforcement learning for language agents—exploring how models learn from their own experience to reason, interact, and align reliably.",
     socials: [
       {
         label: "Google Scholar",
@@ -369,7 +369,7 @@ export const SITE_DATA = {
       url: "https://www.zju.edu.cn/english/",
       period: "2026 – Present",
       degree: "M.S. in Computer Science and Technology",
-      detail: "College of Computer Science and Technology · Advised by Dr. Zhixuan Chu",
+      detail: "College of Computer Science and Technology · Advised by Prof. Zhixuan Chu",
       logos: ["assets/zju-emblem.svg"]
     },
     {
